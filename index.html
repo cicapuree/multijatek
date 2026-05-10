@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sajtháború</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game-header">
+    <h1>Sajtháború</h1>
+
+    <div id="status-bar">
+        <span>Aktuális csapat: <strong id="player-name">Cicák</strong></span> |
+        <span>Cicák: <strong id="cat-cheese">0</strong></span> |
+        <span>Egerek: <strong id="mouse-cheese">0</strong></span> |
+        <span>Idő: <strong id="timer">30</strong> mp</span>
+    </div>
+</div>
+
+<canvas id="gameCanvas" width="800" height="500"></canvas>
+
+<div id="ui-controls">
+    <button onclick="endTurn()">Kör vége</button>
+    <button onclick="saveGame()">Mentés</button>
+    <button onclick="loadGame()">Betöltés</button>
+    <button onclick="toggleHelp()">Súgó</button>
+</div>
+
+<div id="help-window" class="hidden" onclick="toggleHelp()">
+    <div class="help-content">
+        <h3>Hogyan játssz?</h3>
+        <p>A cél, hogy te gyűjtsd össze a legtöbb sajtot a konyhában!</p>
+        <ul style="text-align: left; display: inline-block;">
+            <li><strong>Kijelölés:</strong> Kattints a saját karakteredre (sárga kör jelzi).</li>
+            <li><strong>Mozgás:</strong> Kattints egy szomszédos mezőre a lépéshez. Minden 4. sajt 2x annyi lépés.</li>
+            <li><strong>Lépéspontok:</strong> A fejeken lévő szám mutatja, mennyit léphetsz még.</li>
+            <li><strong>Sajtok:</strong> Minden felszedett sajt 1 pontot ér. Vigyázz!! Ha az ellenfél mellé lépsz, az, akinek kevesebb sajtja van, elvesz kettőt.</li>
+            <li><strong>Akadályok:</strong> A barna dobozokon nem tudsz átmenni.</li>
+            <li><strong>Idő:</strong> 30 másodperced van, utána a másik csapat jön!</li>
+        </ul>
+        <p style="margin-top: 20px; font-style: italic;">(Kattints bárhová a súgón belül a bezáráshoz)</p>
+    </div>
+</div>
+
+<div id="footer">
+    Készítette: <strong>Orosz Laura</strong> | Neptun: <strong>H49XJ2</strong>
+</div>
+
+<script src="game.js"></script>
+<script src="sound.js"></script>
+</body>
+</html>
